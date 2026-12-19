@@ -111,34 +111,14 @@ final class ActivityPage implements MainActivity.Page {
         }
 
         page.addView(Ui.section(a, "Heart rate"));
-        JSONObject hr = newest(log, "hr_day");
-        if (hr == null) {
-            page.addView(Ui.status(a, "No heart-rate history saved yet.", Ui.TEXT2));
-        } else {
-            JSONObject v = hr.optJSONObject("values");
-            JSONArray s = v == null ? null : v.optJSONArray("samples");
-            int min = 0, max = 0, last = 0, n = 0;
-            for (int i = 0; s != null && i < s.length(); i++) {
-                Object x = s.opt(i);
-                if (!(x instanceof Number)) continue;
-                int b = ((Number) x).intValue();
-                if (b <= 0) continue; // 0 marks a slot without a sample.
-                min = n == 0 ? b : Math.min(min, b);
-                max = Math.max(max, b);
-                last = b;
-                n++;
-            }
-            String text = n == 0 ? "No samples in the watch reply"
-                    : "Calculated from " + n + " samples: lowest " + min + ", highest " + max + ", latest " + last + " bpm";
-            String every = HealthLog.number(v, "minutesPerSample");
-            Ui.add(page, Ui.row(a, "Requested day " + dateOf(hr), text + (every == null ? "" : " · one slot every " + every + " min"),
-                    null, null), 0);
-        }
+        // Automatic: the shared daily average of the latest requested day. Manual: a separate, labelled row.
+        dev.p71link.protocol.AutoHeartAverage.Summary auto = AutoHeartSummary.of(log);
+        Ui.add(page, Ui.row(a, AutoHeartSummary.headline(auto), AutoHeartSummary.detail(auto, true), null, null), 0);
         List<JSONObject> manual = new ArrayList<>(log.ofKind("heart_rate"));
         if (!manual.isEmpty()) {
             JSONObject m = manual.get(manual.size() - 1);
             String value = HealthLog.number(m.optJSONObject("values"), "value");
-            Ui.add(page, Ui.row(a, "Latest manual reading", (value == null ? NA : value + " bpm") + " · " + HealthPage.when(m.optLong("time")),
+            Ui.add(page, Ui.row(a, "Latest manual measurement", (value == null ? NA : value + " bpm") + " · measured " + HealthPage.when(m.optLong("time")),
                     null, null), 8);
         }
 

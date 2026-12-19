@@ -142,8 +142,10 @@ add("Health", "step-detail", "Past six days from quarter-hour steps (43), sums c
     "exchanges present", "implemented", "header, order, total, late row, raw calorie field and x10 flag",
     note="km = distance/1000 and kcal = calories x flag /1000 follow the Pubu display convention, applied once; raw kept.")
 add("Health", "hr-history", "Heart-rate day history (15)", "always", "static_sdk", "exchanges present", "implemented",
-    "terminator keeps samples, order",
-    note="Stored under the requested day; the watch-returned time value is kept raw, not interpreted.")
+    "terminator keeps samples, order; daily average rules, day choice, manual exclusion, packet-to-average path",
+    note="Stored under the requested day; the watch-returned time value is kept raw, not interpreted. "
+         "Health, Heart rate and Activity show one derived daily average: the latest requested day, integral samples 1..255, "
+         "0 = no sample, other values excluded and counted, sum/count to one decimal, received-sample count, sync time. Manual readings are separate.")
 add("Health", "manual-history", "Manual heart-rate history list (bulk 28)", "app_measurement", "static_sdk", "none",
     "implemented", "record layout, minute range", note="Time = phone date minus watch day offset plus watch minute; recorded in each entry.")
 add("Health", "sleep", "Sleep history (bulk 27): light 2, deep 3, awake 5 as classified by the watch", "new_sleep_protocol",

@@ -29,6 +29,7 @@ Faces include a visual picker with installed-face cards and selection, the bundl
 custom photo crop, resource transfer, file import and an optional vendor catalog.
 Installed faces show catalog artwork only after an opt-in load and an exact file-name match. Other faces say Preview unavailable.
 Health pages preserve received activity, heart-rate and sleep records, with local storage and explicit JSON export.
+Heart rate shows a daily average of the latest automatic history day, derived from received samples, apart from manual readings.
 Optional phone functions include selected notifications, call alerts, contacts, weather, music controls and find-phone events.
 The Weather page also calculates a Davao heat-index estimate from fresh Open-Meteo temperature and humidity data.
 It can send the estimate as watch text. Optional scheduled sends are off by default and use separate local settings.

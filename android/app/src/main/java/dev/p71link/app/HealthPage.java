@@ -28,7 +28,8 @@ final class HealthPage implements MainActivity.Page {
                 v -> a.push(new ActivityPage())));
         boolean hr = w.caps == null || w.caps.manualHeartRate;
         if (hr) {
-            Ui.addToGroup(records, Ui.item(a, R.drawable.ic_heart, "Heart rate", latest(log, "heart_rate", " bpm", "Measure now · History"), null,
+            // Automatic daily average from saved watch history; manual readings are listed inside, labelled as manual.
+            Ui.addToGroup(records, Ui.item(a, R.drawable.ic_heart, "Heart rate", AutoHeartSummary.compact(AutoHeartSummary.of(log)), null,
                     v -> a.push(new MeasurePage(dev.p71link.protocol.Health.TYPE_HEART_RATE))));
         }
         if (w.caps == null || w.caps.menstruation) {
@@ -110,12 +111,5 @@ final class HealthPage implements MainActivity.Page {
     static String when(long ms) {
         if (ms <= 0) return "time unavailable";
         return DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(ms));
-    }
-
-    private static String latest(HealthLog log, String kind, String unit, String fallback) {
-        JSONObject o = log.latest(kind);
-        if (o == null) return fallback;
-        String v = HealthLog.number(o.optJSONObject("values"), "value");
-        return "Last " + (v == null ? "unavailable" : v + unit) + " · " + when(o.optLong("time"));
     }
 }

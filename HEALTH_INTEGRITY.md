@@ -29,6 +29,14 @@ Missing fields must stay unavailable. A zero received from the watch must remain
 Derived totals must identify their calculation. Date fields must identify their source and timezone assumptions.
 A Bluetooth acknowledgment is not a physiological result. Local storage success requires a successful write.
 
+The automatic heart-rate average is derived on display from saved hr_day records. Raw records stay unchanged.
+It uses one requested day: the latest well-formed requested date, even when that day has no usable sample.
+A heart-rate history slot value of 0 means the watch stored no sample. It is not 0 bpm.
+Integral sample values from 1 to 255 count. Malformed, fractional or out-of-byte values are excluded and counted, never replaced.
+No physiological clipping is added. The mean is sum divided by count, shown to one decimal.
+The count is received samples, not full-day coverage, and the mean is not time-weighted.
+The saved time is the sync time, and the returned watch time stays uninterpreted. Manual readings are never mixed in.
+
 Activity units follow the recovered QC app convention, with raw counters retained beside interpreted values.
 This convention is protocol evidence. It does not validate physical distance or energy estimates.
 

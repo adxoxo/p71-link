@@ -10,6 +10,8 @@ final class AboutDataPage implements MainActivity.Page {
             {"Missing stays missing", "A sample the watch did not send shows as unavailable. A zero the watch sent shows as zero."},
             {"Distance and calories", "Kilometres and kilocalories follow the Pubu Wear display convention for these watch counters. "
                     + "They are not checked against physical measurements."},
+            {"Automatic heart rate", "The average uses the latest requested day of automatic history only, never manual readings. "
+                    + "A 0 slot means no sample. The count is samples received, not full-day coverage. Synced time is not a measurement time."},
             {"Sleep", "Sleep stages are the watch's own classification. Totals are added up on this phone."},
             {"Not medical", "These are not medical measurements. Blood oxygen and blood pressure are not offered."},
             {"Your copy", "Records stay on this phone. Export them from More, Data and device."},

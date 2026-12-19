@@ -491,9 +491,9 @@
       "schema": "static_sdk",
       "target": "exchanges present",
       "app": "implemented",
-      "automated": "terminator keeps samples, order",
+      "automated": "terminator keeps samples, order; daily average rules, day choice, manual exclusion, packet-to-average path",
       "physical": "open",
-      "note": "Stored under the requested day; the watch-returned time value is kept raw, not interpreted."
+      "note": "Stored under the requested day; the watch-returned time value is kept raw, not interpreted. Health, Heart rate and Activity show one derived daily average: the latest requested day, integral samples 1..255, 0 = no sample, other values excluded and counted, sum/count to one decimal, received-sample count, sync time. Manual readings are separate."
     },
     {
       "area": "Health",

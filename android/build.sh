@@ -11,8 +11,8 @@ PLATFORM=$SDK/platforms/android-36/android.jar
 OUT=$HERE/build
 WORK=$OUT/work
 KEYDIR=$HERE/.local
-VERSION_CODE=${VERSION_CODE:-4}
-VERSION_NAME=${VERSION_NAME:-0.3.0-dev}
+VERSION_CODE=${VERSION_CODE:-6}
+VERSION_NAME=${VERSION_NAME:-0.4.1-dev}
 
 export JAVA_HOME="$JDK"
 export PATH="$JDK/bin:$PATH"
